@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-nld-vnoncw
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.vnoncwindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-nld-vnoncw")
+  (:iri-base "https://itonami.cloud/ns/vno-ncw-industry-rule-catalog#")
+
+  (class :vno-ncw-industry-rule-catalog/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:vno-ncw-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vno-ncw-industry-rule-catalog/entityId)
+    (:required [:vno-ncw-industry-rule-catalog/entityId :vno-ncw-industry-rule-catalog/ruleCode :vno-ncw-industry-rule-catalog/ruleTitle :vno-ncw-industry-rule-catalog/ruleCategory :vno-ncw-industry-rule-catalog/effectiveDate :vno-ncw-industry-rule-catalog/revisionCount :vno-ncw-industry-rule-catalog/isEnforceable])
+    (:invariant "A RegulatoryRule must have a unique ruleCode and an effectiveDate that is not null; revisionCount must be non-negative.")
+    (:meaning "governing-normative-artifact"))
+
+  (class :vno-ncw-industry-rule-catalog/MemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:vno-ncw-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vno-ncw-industry-rule-catalog/entityId)
+    (:required [:vno-ncw-industry-rule-catalog/entityId :vno-ncw-industry-rule-catalog/legalName :vno-ncw-industry-rule-catalog/kvkNumber :vno-ncw-industry-rule-catalog/membershipTier :vno-ncw-industry-rule-catalog/joinedDate :vno-ncw-industry-rule-catalog/sectorCode :vno-ncw-industry-rule-catalog/isActive])
+    (:invariant "A MemberOrganization must have a valid kvkNumber format and a joinedDate that precedes any associated ComplianceObligation.")
+    (:meaning "governed-entity"))
+
+  (class :vno-ncw-industry-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:vno-ncw-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vno-ncw-industry-rule-catalog/entityId)
+    (:required [:vno-ncw-industry-rule-catalog/entityId :vno-ncw-industry-rule-catalog/obligationCode :vno-ncw-industry-rule-catalog/description :vno-ncw-industry-rule-catalog/dueDate :vno-ncw-industry-rule-catalog/severityLevel :vno-ncw-industry-rule-catalog/isFulfilled])
+    (:invariant "A ComplianceObligation must be linked to at least one RegulatoryRule; severityLevel must be in range [1,5]; isFulfilled can only be true if")
+    (:meaning "derived-obligation"))
+
+  (class :vno-ncw-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:vno-ncw-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vno-ncw-industry-rule-catalog/entityId)
+    (:required [:vno-ncw-industry-rule-catalog/entityId :vno-ncw-industry-rule-catalog/eventTimestamp :vno-ncw-industry-rule-catalog/actorId :vno-ncw-industry-rule-catalog/actionType :vno-ncw-industry-rule-catalog/evidenceHash :vno-ncw-industry-rule-catalog/isVerified])
+    (:invariant "An AuditLedgerEntry must have a non-null eventTimestamp and evidenceHash; once isVerified is set to true, the entry must not be modified.")
+    (:meaning "immutable-evidence"))
+
+  (class :vno-ncw-industry-rule-catalog/SectorSubAssociation
+    (:extends [:kotoba/Resource])
+    (:implements [:vno-ncw-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vno-ncw-industry-rule-catalog/entityId)
+    (:required [:vno-ncw-industry-rule-catalog/entityId :vno-ncw-industry-rule-catalog/subAssociationName :vno-ncw-industry-rule-catalog/isicCode :vno-ncw-industry-rule-catalog/foundedYear :vno-ncw-industry-rule-catalog/memberCount :vno-ncw-industry-rule-catalog/isActive])
+    (:invariant "A SectorSubAssociation must have a valid isicCode and a foundedYear that is not in the future; memberCount must be non-negative.")
+    (:meaning "sectoral-governance-unit"))
+
+  (class :vno-ncw-industry-rule-catalog/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:vno-ncw-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vno-ncw-industry-rule-catalog/entityId)
+    (:required [:vno-ncw-industry-rule-catalog/entityId :vno-ncw-industry-rule-catalog/decisionCode :vno-ncw-industry-rule-catalog/decisionDate :vno-ncw-industry-rule-catalog/decisionSubject :vno-ncw-industry-rule-catalog/votesFor :vno-ncw-industry-rule-catalog/votesAgainst :vno-ncw-industry-rule-catalog/isRatified])
+    (:invariant "A GovernanceDecision must have a decisionDate, and votesFor plus votesAgainst must equal the total eligible voters at the time of the decisi")
+    (:meaning "collective-resolution"))
+
+  (relation :vno-ncw-industry-rule-catalog/memberOrganizationHasObligation
+    (:from :vno-ncw-industry-rule-catalog/MemberOrganization)
+    (:to :vno-ncw-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :vno-ncw-industry-rule-catalog/entityId))
+
+  (relation :vno-ncw-industry-rule-catalog/regulatoryRuleImposesObligation
+    (:from :vno-ncw-industry-rule-catalog/RegulatoryRule)
+    (:to :vno-ncw-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :vno-ncw-industry-rule-catalog/entityId))
+
+  (relation :vno-ncw-industry-rule-catalog/sectorSubAssociationGovernsRule
+    (:from :vno-ncw-industry-rule-catalog/SectorSubAssociation)
+    (:to :vno-ncw-industry-rule-catalog/RegulatoryRule)
+    (:foreign-key :vno-ncw-industry-rule-catalog/entityId))
+
+  (relation :vno-ncw-industry-rule-catalog/auditLedgerEntryRecordsDecision
+    (:from :vno-ncw-industry-rule-catalog/AuditLedgerEntry)
+    (:to :vno-ncw-industry-rule-catalog/GovernanceDecision)
+    (:foreign-key :vno-ncw-industry-rule-catalog/entityId))
+
+  (relation :vno-ncw-industry-rule-catalog/memberOrganizationSubjectToRule
+    (:from :vno-ncw-industry-rule-catalog/MemberOrganization)
+    (:to :vno-ncw-industry-rule-catalog/RegulatoryRule)
+    (:foreign-key :vno-ncw-industry-rule-catalog/entityId))
+
+  (action :vno-ncw-industry-rule-catalog/register-new-rule
+    (:target :vno-ncw-industry-rule-catalog/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new self-regulatory rule into the VNO-NCW rule catalog with initial metadata and effective date."))
+
+  (action :vno-ncw-industry-rule-catalog/enroll-member-organization
+    (:target :vno-ncw-industry-rule-catalog/MemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new member organization to the confederation with membership tier and sector classification."))
+
+  (action :vno-ncw-industry-rule-catalog/fulfill-compliance-obligation
+    (:target :vno-ncw-industry-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance obligation as fulfilled and records the fulfillment timestamp in the audit ledger."))
+
+  (action :vno-ncw-industry-rule-catalog/record-audit-entry
+    (:target :vno-ncw-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry to the compliance ledger documenting a governance or enforcement event."))
+
+  (action :vno-ncw-industry-rule-catalog/ratify-governance-decision
+    (:target :vno-ncw-industry-rule-catalog/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Formally ratifies a governance decision following board or general assembly vote."))
+
+  (action :vno-ncw-industry-rule-catalog/deactivate-sector-sub-association
+    (:target :vno-ncw-industry-rule-catalog/SectorSubAssociation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a sector sub-association to inactive status, halting new rule issuance and membership intake."))
+
+)
