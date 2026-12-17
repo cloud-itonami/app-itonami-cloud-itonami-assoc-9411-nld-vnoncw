@@ -1,23 +1,16 @@
-export {
-  deactivateSectorSubAssociation,
-  enrollMemberOrganization,
-  fulfillComplianceObligation,
-  ratifyGovernanceDecision,
-  recordAuditEntry,
-  registerNewRule,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ComplianceObligation,
-  GovernanceDecision,
-  MemberOrganization,
-  RegulatoryRule,
-  SectorSubAssociation,
+  Assoc9411NldVnoncwConceptNode,
+  Assoc9411NldVnoncwCrosswalkEdge,
+  Assoc9411NldVnoncwReceipt,
+  Assoc9411NldVnoncwSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

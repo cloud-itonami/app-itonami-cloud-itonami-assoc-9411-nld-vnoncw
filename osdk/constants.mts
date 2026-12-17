@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-nld-vnoncw" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-94-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.vnoncwindustryrulecatalog" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.assoc9411nldvnoncw" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiAssoc9411NldVn" as const;
-export const ONTOLOGY_DISPLAY_NAME = "VNO-NCW Industry Self-Regulatory Rule Catalog" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for tracking self-regulatory rules, compliance obligations, and membership governance within the VNO-NCW (Confederation of Netherlands Industry and Employers) industry association framework u" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/vno-ncw-industry-rule-catalog-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ASSOC-9411-NLD-VNONCW Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ASSOC-9411-NLD-VNONCW: cloud-itonami-assoc-9411-nld-vnoncw" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "assoc9411NldVnoncwToRepositoryAnchor",
+    "fromObject": "Assoc9411NldVnoncwSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "assoc9411NldVnoncwToCanonicalParent",
+    "fromObject": "Assoc9411NldVnoncwSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
+export const SDK_PACKAGE_NAME = "@itonami/assoc-9411-nld-vnoncw-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "RegulatoryRule": "entityId",
-  "MemberOrganization": "entityId",
-  "ComplianceObligation": "entityId",
-  "AuditLedgerEntry": "entityId",
-  "SectorSubAssociation": "entityId",
-  "GovernanceDecision": "entityId"
+  "Assoc9411NldVnoncwSchemeEntry": "schemeEntryId",
+  "Assoc9411NldVnoncwConceptNode": "conceptNodeId",
+  "Assoc9411NldVnoncwCrosswalkEdge": "crosswalkEdgeId",
+  "Assoc9411NldVnoncwReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-new-rule": {
-    "objectType": "RegulatoryRule",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Assoc9411NldVnoncwSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "enroll-member-organization": {
-    "objectType": "MemberOrganization",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Assoc9411NldVnoncwConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "fulfill-compliance-obligation": {
-    "objectType": "ComplianceObligation",
-    "primaryKey": "entityId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "ratify-governance-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "entityId"
-  },
-  "deactivate-sector-sub-association": {
-    "objectType": "SectorSubAssociation",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Assoc9411NldVnoncwCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
